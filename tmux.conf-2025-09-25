@@ -1,0 +1,51 @@
+# Set prefix to Ctrl + a
+unbind C-b
+set -g prefix C-a
+bind C-a send-prefix
+
+# Split panes
+bind = split-window -h      # Ctrl+a then = for vertical split
+bind - split-window -v      # Ctrl+a then - for horizontal split
+
+# Kill pane
+bind x kill-pane            # Ctrl+a then x
+
+# New window (workspace)
+bind c new-window           # Ctrl+a then c
+
+# --- Status bar style ---
+set -g status-style bg=default
+set -g status-style fg=red
+
+# Active window highlight
+set -g window-status-current-style bg=default
+set -g window-status-current-style fg=brightcyan
+
+# Left side (session + windows)
+set -g status-left "#[fg=] #S #[default]"
+
+# Right side: Date + Time + IP of wlp0s20f3
+set -g status-right "#[fg=brightwhite]#(ip -4 addr show enp3s0 | grep -oP '(?<=inet\\s)\\d+(\\.\\d+){3}') #[fg=brightwhite]#(ip -4 addr show wlp0s20f3 | grep -oP '(?<=inet\\s)\\d+(\\.\\d+){3}') #[fg=brightcyan]|#[fg=brightwhite] %Y-%m-%d %H:%M "
+
+
+# Quick reload (Ctrl+a r)
+bind r source-file ~/.tmux.conf \; display-message "Tmux config reloaded!"
+
+# --- Quick pane switching with Alt + Arrow keys ---
+bind -n S-Left previous-window
+bind -n S-Right next-window
+bind -n M-Left select-pane -L
+bind -n M-Right select-pane -R
+bind -n M-Up select-pane -U
+bind -n M-Down select-pane -D
+
+#Same PWD when splitting
+bind c new-window      -c "#{pane_current_path}"
+bind = split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+
+
+set -g history-limit 1000000
+
+set -g mouse on
+

@@ -1,0 +1,52 @@
+live_config_reload: true
+
+window:
+  decorations: Full          # remove titlebar/borders
+  opacity: 1             # slight transparency
+  startup_mode: Maximized
+  padding:
+    x: 8
+    y: 8
+
+colors:
+  primary:
+    background: '0x000000'   # black background
+    foreground: '0xc0c0c0'   # grey text
+  cursor:
+    text:   '0x000000'
+    cursor: '0xffffff'
+  normal:
+    black:   '0x1c1c1c'
+    red:     '0xaf5f5f'
+    green:   '0x5f875f'
+    yellow:  '0x87875f'
+    blue:    '0x5f87af'
+    magenta: '0x5f5f87'
+    cyan:    '0x5f8787'
+    white:   '0xd0d0d0'
+  bright:
+    black:   '0x585858'
+    red:     '0xaf0000'
+    green:   '0x5faf00'
+    yellow:  '0xafaf00'
+    blue:    '0x0087ff'
+    magenta: '0xaf5fff'
+    cyan:    '0x00afaf'
+    white:   '0xffffff'
+
+scrolling:
+  history: 100000   
+  multiplier: 3
+
+cursor:
+  style: Block
+  blink: true
+
+# --- Keybindings ---
+key_bindings:
+  - { key: V,      mods: Control|Shift, action: Paste }
+  - { key: C,      mods: Control|Shift, action: Copy }
+  - { key: Equals, mods: Control,       action: IncreaseFontSize }
+  - { key: Minus,  mods: Control,       action: DecreaseFontSize }
+  - { key: Key0,   mods: Control,       action: ResetFontSize }
+
